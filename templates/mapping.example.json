@@ -1,0 +1,13 @@
+{
+  "id": "문항ID",
+  "prompt": "문제",
+  "choice_1": "보기1",
+  "choice_2": "보기2",
+  "choice_3": "보기3",
+  "choice_4": "보기4",
+  "answer": "정답",
+  "explanation": "해설",
+  "question_type": "유형",
+  "tags": "태그"
+}
+

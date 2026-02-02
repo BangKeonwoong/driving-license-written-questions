@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Korean Driving License Theory Question",
+  "type": "object",
+  "required": ["id", "source", "exam", "vehicle", "prompt", "answer"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "source": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "file": { "type": "string" },
+        "year": { "type": ["integer", "null"] },
+        "url": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "exam": { "type": "string", "description": "예: 학과" },
+    "vehicle": { "type": "string", "description": "예: 2종자동" },
+    "question_type": { "type": ["string", "null"], "enum": ["text", "image", "video", null] },
+    "prompt": { "type": "string" },
+    "choices": {
+      "type": ["array", "null"],
+      "items": { "type": "string" },
+      "minItems": 2
+    },
+    "answer": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "integer" },
+        { "type": "array", "items": { "type": ["string", "integer"] } }
+      ]
+    },
+    "explanation": { "type": ["string", "null"] },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "difficulty": { "type": ["integer", "null"], "minimum": 1, "maximum": 5 },
+    "skill": { "type": ["string", "null"], "enum": ["기억", "적용", "판단", null] },
+    "common_trap": { "type": ["string", "null"] },
+    "stats": {
+      "type": "object",
+      "properties": {
+        "attempts": { "type": "integer", "minimum": 0 },
+        "wrong_count": { "type": "integer", "minimum": 0 },
+        "last_seen": { "type": ["string", "null"] },
+        "next_review": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
+
